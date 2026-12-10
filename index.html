@@ -116,6 +116,28 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .payslot{min-height:52px}
 .paynote{font-size:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
 .paynote a{color:var(--accent);font-weight:600}
+/* announcement */
+.announce{background:#eaf0ff;border-bottom:1px solid #d3defa;position:relative}
+.announce .in{max-width:calc(1280px + 2*max(5vw,20px));margin:0 auto;padding:11px max(5vw,20px);padding-right:64px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;font-size:15px;text-align:center}
+.announce .pill{font-size:12px;font-weight:600;color:#fff;background:var(--accent);padding:3px 10px}
+.announce b{font-weight:600}
+.announce a.go{font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:8px;min-height:32px}
+.announce a.go svg{width:18px;height:10px}
+.announce button{position:absolute;right:max(3vw,10px);top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;color:var(--slate);font-size:22px;line-height:1;cursor:pointer}
+.announce button:hover{color:var(--ink)}
+.announce.hide{display:none}
+/* ambassador */
+.amb{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:48px 24px}
+.amb>div:first-child{grid-column:1/span 5}
+.amb form{grid-column:7/span 6;background:#fff;border:1px solid var(--rule);padding:clamp(24px,3vw,40px)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#b42318;margin-bottom:22px}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#e5484d;box-shadow:0 0 0 0 rgba(229,72,77,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+.perks{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--ink)}
+.perks li{padding:18px 0;border-bottom:1px solid var(--rule)}
+.perks b{display:block;font-weight:600}
+.perks span{color:var(--slate);font-size:15px}
+.amb form h3{grid-column:1/-1;margin-bottom:4px}
 /* approach */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .steps li{position:relative;padding-top:34px;border-top:1px solid var(--ink)}
@@ -177,20 +199,25 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
 /* motion */
 @keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
 .terrain .hl{stroke-dasharray:var(--len);animation:draw 2.4s cubic-bezier(.6,.1,.2,1) .3s both}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.terrain .hl{animation:none}.link svg,.menu a::after{transition:none}}
+@media(prefers-reduced-motion:reduce){.badge::before{animation:none}html{scroll-behavior:auto}.terrain .hl{animation:none}.link svg,.menu a::after{transition:none}}
 /* responsive */
 @media(max-width:1080px){.menu{display:none}.persp{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}.fcols .about{grid-column:1/-1}.fcols nav,.fcols nav:last-child{grid-column:span 3}}
-@media(max-width:860px){.fees>div:first-child,.paybox{grid-column:1/-1}.hero h1,.hero-sub,.shead>div,.shead .lede,.cgrid>div,.cgrid form{grid-column:1/-1}.hero-sub{margin-top:28px;padding-bottom:0}.row h3,.row p,.row .tg{grid-column:1/-1}.row{gap:10px}.row .tg{justify-self:start;text-align:left}.aud,.caps{grid-template-columns:minmax(0,1fr)}.aud article,.aud article+article,.caps div,.caps div+div{padding:26px 0;border-left:0}.aud article+article,.caps div+div{border-top:1px solid var(--rule)}.dl,.why{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fcols nav,.fcols nav:last-child{grid-column:span 6}}
+@media(max-width:860px){.amb>div:first-child,.amb form,.fees>div:first-child,.paybox{grid-column:1/-1}.hero h1,.hero-sub,.shead>div,.shead .lede,.cgrid>div,.cgrid form{grid-column:1/-1}.hero-sub{margin-top:28px;padding-bottom:0}.row h3,.row p,.row .tg{grid-column:1/-1}.row{gap:10px}.row .tg{justify-self:start;text-align:left}.aud,.caps{grid-template-columns:minmax(0,1fr)}.aud article,.aud article+article,.caps div,.caps div+div{padding:26px 0;border-left:0}.aud article+article,.caps div+div{border-top:1px solid var(--rule)}.dl,.why{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fcols nav,.fcols nav:last-child{grid-column:span 6}}
 @media(max-width:560px){.persp,.steps,form{grid-template-columns:minmax(0,1fr)}.fcols nav{grid-column:span 6}.fcols nav:last-child{grid-column:1/-1}.bar{height:64px}.brand svg{height:24px}.bar .btn{padding:0 16px}}
 </style>
 </head>
 <body>
+<div class="announce" id="announce" role="region" aria-label="Announcement">
+  <div class="in"><span class="pill">Now open</span><span><b>Student Ambassador Programme 2026.</b> Places are limited and filling fast.</span><a class="go" href="#ambassador">Register now <svg viewBox="0 0 20 11" aria-hidden="true"><path d="M0 5.5h18M13 1l5 4.5-5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+  <button type="button" id="annclose" aria-label="Dismiss announcement">×</button>
+</div>
 <header class="top">
   <div class="bar">
     <a class="brand" href="#top" aria-label="Cipherforge home"><img src="logo.svg" alt="Cipherforge" style="height:28px;width:auto;display:block"></a>
     <nav class="menu" aria-label="Main">
       <a href="#services">Services</a>
       <a href="#academy">Academy</a>
+      <a href="#ambassador">Ambassadors</a>
       <a href="#approach">Approach</a>
       <a href="#perspectives">Perspectives</a>
       <a href="#commitments">About</a>
@@ -214,7 +241,7 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
     <div class="terrain" id="terrain" aria-hidden="true"></div>
     <div class="caps">
       <div><b>Consulting</b><span>Testing, monitoring, incident response and compliance for organisations of every size.</span></div>
-      <div><b>Academy</b><span>Lab-based programmes across ten cybersecurity domains, for students and professionals.</span></div>
+      <div><b>Academy</b><span>Lab-based programmes across thirteen cybersecurity domains, for students and professionals.</span></div>
       <div><b>Integrity</b><span>Authorised, confidential and documented work, every time.</span></div>
     </div>
   </div>
@@ -262,7 +289,43 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
   </div>
 </section>
 
-<section class="band" id="approach">
+<section class="band" id="ambassador">
+  <div class="wrap amb">
+    <div>
+      <span class="label">Student Ambassador Programme</span>
+      <span class="badge">Registrations open. Limited places, filling fast.</span>
+      <h2>Lead cybersecurity on your campus</h2>
+      <p class="lede" style="margin-top:24px">Cipherforge ambassadors bring practical security skills to their college. You represent Cipherforge on campus, help peers discover the field, and grow your own skills alongside our team.</p>
+      <ul class="perks">
+        <li><b>Represent Cipherforge</b><span>Be the go-to contact for cybersecurity learning at your college.</span></li>
+        <li><b>Host workshops and events</b><span>Organise awareness sessions, capture-the-flag events and talks with our support.</span></li>
+        <li><b>Learn from practitioners</b><span>Get guidance from our team and early access to Academy programmes.</span></li>
+        <li><b>Earn recognition</b><span>Receive a certificate of recognition for your contribution as an ambassador.</span></li>
+      </ul>
+    </div>
+    <form id="ambf" novalidate action="https://formsubmit.co/support@cipherforge.cloud" method="POST" data-endpoint="https://formsubmit.co/ajax/support@cipherforge.cloud">
+      <h3>Register your interest</h3>
+      <input type="hidden" name="_subject" value="Student Ambassador registration">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="form" value="Student Ambassador Programme">
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <div class="f"><label for="a-name">Full name <span class="req">*</span></label><input id="a-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="a-email">Email <span class="req">*</span></label><input id="a-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="a-phone">Phone <span class="req">*</span></label><input id="a-phone" name="phone" type="tel" autocomplete="tel" required></div>
+      <div class="f"><label for="a-city">City <span class="req">*</span></label><input id="a-city" name="city" autocomplete="address-level2" required></div>
+      <div class="f full"><label for="a-college">College or university <span class="req">*</span></label><input id="a-college" name="college" required></div>
+      <div class="f"><label for="a-course">Course and branch <span class="req">*</span></label><input id="a-course" name="course" required></div>
+      <div class="f"><label for="a-year">Year of study <span class="req">*</span></label>
+        <select id="a-year" name="year" required><option value="">Select</option><option>First year</option><option>Second year</option><option>Third year</option><option>Final year</option><option>Postgraduate</option></select></div>
+      <div class="f full"><label for="a-why">Why do you want to be an ambassador? <span class="req">*</span></label><textarea id="a-why" name="why" required></textarea></div>
+      <button class="btn" type="submit">Register now <svg viewBox="0 0 20 11" aria-hidden="true"><path d="M0 5.5h18M13 1l5 4.5-5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <p class="status" id="astatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="band mist" id="approach">
   <div class="wrap">
     <div class="shead">
       <div><span class="label">Approach</span><h2>A disciplined engagement, from scope to retest</h2></div>
@@ -272,7 +335,7 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
   </div>
 </section>
 
-<section class="band mist" id="perspectives">
+<section class="band" id="perspectives">
   <div class="wrap">
     <div class="shead">
       <div><span class="label">Perspectives</span><h2>Guidance from our practice</h2></div>
@@ -282,7 +345,7 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
   </div>
 </section>
 
-<section class="band" id="commitments">
+<section class="band mist" id="commitments">
   <div class="wrap">
     <div class="shead">
       <div><span class="label">About Cipherforge</span><h2>The standards we hold ourselves to</h2></div>
@@ -292,7 +355,7 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
   </div>
 </section>
 
-<section class="band mist" id="contact">
+<section class="band" id="contact">
   <div class="wrap cgrid">
     <div>
       <span class="label">Contact</span>
@@ -338,7 +401,7 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
         <p>Cybersecurity consulting and professional training, under one roof.</p>
       </div>
       <nav aria-label="Services"><b>Services</b><a href="#services">Penetration testing</a><a href="#services">Cloud security</a><a href="#services">Incident response</a><a href="#services">Compliance</a></nav>
-      <nav aria-label="Academy"><b>Academy</b><a href="#academy">Students</a><a href="#academy">Professionals</a><a href="#academy">Corporate teams</a><a href="#academy">Domains</a><a href="#fees">Pay a course fee</a></nav>
+      <nav aria-label="Academy"><b>Academy</b><a href="#academy">Students</a><a href="#academy">Professionals</a><a href="#academy">Corporate teams</a><a href="#academy">Domains</a><a href="#ambassador">Student ambassadors</a><a href="#fees">Pay a course fee</a></nav>
       <nav aria-label="Company"><b>Company</b><a href="#approach">Approach</a><a href="#perspectives">Perspectives</a><a href="#commitments">About</a><a href="#contact">Contact</a></nav>
       <nav aria-label="Contact"><b>Get in touch</b><a href="mailto:support@cipherforge.cloud">support@cipherforge.cloud</a><a href="#contact">Enquiry form</a></nav>
     </div>
@@ -364,6 +427,9 @@ const aud=[
   ['Corporate teams','Programmes designed around your technology and your people.',['Tailored curriculum','On-site or online delivery','Skills assessment before and after']]
 ];
 const courses=[
+  ['Identity and access management','IAM, privileged access (PAM), SSO and MFA, identity governance, Zero Trust.','Intermediate'],
+  ['AI security','Prompt injection, LLM and model attacks, data poisoning, AI red teaming, AI governance.','Intermediate to advanced'],
+  ['Access control for AI systems','Agent and tool permissions, API key and secret management, RBAC and ABAC for AI, auditing AI access.','Advanced'],
   ['Cybersecurity foundations','Core concepts, threats, Linux and networking basics.','Beginner'],
   ['Network security','Firewalls, segmentation, IDS and IPS, packet analysis.','Beginner to intermediate'],
   ['Ethical hacking and penetration testing','Reconnaissance, exploitation and reporting in a lab range.','Intermediate'],
@@ -431,6 +497,24 @@ const drawTerrain=()=>{
 };
 const tRO=new ResizeObserver(drawTerrain);tRO.observe(tEl);drawTerrain();
 
+
+
+/* announcement: dismissible, remembered per visitor */
+const ann=$('announce');
+try{if(localStorage.getItem('cf-ann-amb-2026')==='x')ann.classList.add('hide')}catch(_){}
+$('annclose').addEventListener('click',()=>{ann.classList.add('hide');try{localStorage.setItem('cf-ann-amb-2026','x')}catch(_){}});
+
+/* shared background sender for FormSubmit forms */
+const wire=(form,statusEl,thanks)=>form.addEventListener('submit',e=>{
+  e.preventDefault();statusEl.className='status';
+  if(form.elements._honey.value)return;
+  const bad=[...form.querySelectorAll('[required]')].find(el=>!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)));
+  if(bad){statusEl.textContent=bad.type==='email'&&bad.value?'Please enter a valid email address.':'Please complete the required fields.';statusEl.classList.add('err');bad.focus();return}
+  const name=form.elements.name.value.trim().split(' ')[0];
+  fetch(form.dataset.endpoint,{method:'POST',body:new FormData(form),mode:'no-cors',keepalive:true}).catch(()=>{});
+  form.reset();statusEl.textContent=thanks(name);statusEl.classList.add('ok');
+});
+wire($('ambf'),$('astatus'),n=>`Thank you, ${n}. Your ambassador registration has been received. We will contact you about next steps.`);
 
 /* Razorpay Payment Button: paste the button id from the Razorpay dashboard (starts with pl_) */
 const RZP_BUTTON_ID='';

@@ -100,6 +100,22 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .dl em{font-style:normal;font-size:13px;color:var(--accent);font-weight:600;white-space:nowrap}
 .dl span{grid-column:1/-1;color:var(--slate);font-size:15px}
 .note{font-size:14px;color:var(--slate);margin-top:20px}
+/* fees and payment */
+.fees{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 24px;margin-top:clamp(56px,7vw,96px);padding-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink)}
+.fees>div:first-child{grid-column:1/span 5}
+.fees ol{list-style:none;margin:24px 0 0;padding:0;counter-reset:f}
+.fees ol li{counter-increment:f;display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 14px;padding:16px 0;border-top:1px solid var(--rule)}
+.fees ol li::before{content:counter(f);font-family:var(--serif);font-size:24px;line-height:1.1;color:var(--accent)}
+.fees ol b{display:block;font-weight:600}
+.fees ol span{color:var(--slate);font-size:15px}
+.paybox{grid-column:7/span 6;background:#fff;border:1px solid var(--rule);padding:clamp(24px,3vw,40px);align-self:start}
+.paybox h3{margin-bottom:10px}
+.paybox p{color:var(--slate);font-size:16px}
+.methods{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 24px}
+.methods span{font-size:13px;font-weight:600;padding:4px 10px;border:1px solid var(--rule)}
+.payslot{min-height:52px}
+.paynote{font-size:14px;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}
+.paynote a{color:var(--accent);font-weight:600}
 /* approach */
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
 .steps li{position:relative;padding-top:34px;border-top:1px solid var(--ink)}
@@ -164,7 +180,7 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.terrain .hl{animation:none}.link svg,.menu a::after{transition:none}}
 /* responsive */
 @media(max-width:1080px){.menu{display:none}.persp{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:48px}.fcols .about{grid-column:1/-1}.fcols nav,.fcols nav:last-child{grid-column:span 3}}
-@media(max-width:860px){.hero h1,.hero-sub,.shead>div,.shead .lede,.cgrid>div,.cgrid form{grid-column:1/-1}.hero-sub{margin-top:28px;padding-bottom:0}.row h3,.row p,.row .tg{grid-column:1/-1}.row{gap:10px}.row .tg{justify-self:start;text-align:left}.aud,.caps{grid-template-columns:minmax(0,1fr)}.aud article,.aud article+article,.caps div,.caps div+div{padding:26px 0;border-left:0}.aud article+article,.caps div+div{border-top:1px solid var(--rule)}.dl,.why{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fcols nav,.fcols nav:last-child{grid-column:span 6}}
+@media(max-width:860px){.fees>div:first-child,.paybox{grid-column:1/-1}.hero h1,.hero-sub,.shead>div,.shead .lede,.cgrid>div,.cgrid form{grid-column:1/-1}.hero-sub{margin-top:28px;padding-bottom:0}.row h3,.row p,.row .tg{grid-column:1/-1}.row{gap:10px}.row .tg{justify-self:start;text-align:left}.aud,.caps{grid-template-columns:minmax(0,1fr)}.aud article,.aud article+article,.caps div,.caps div+div{padding:26px 0;border-left:0}.aud article+article,.caps div+div{border-top:1px solid var(--rule)}.dl,.why{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fcols nav,.fcols nav:last-child{grid-column:span 6}}
 @media(max-width:560px){.persp,.steps,form{grid-template-columns:minmax(0,1fr)}.fcols nav{grid-column:span 6}.fcols nav:last-child{grid-column:1/-1}.bar{height:64px}.brand svg{height:24px}.bar .btn{padding:0 16px}}
 </style>
 </head>
@@ -225,6 +241,23 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
       <h3>Training domains</h3>
       <div class="dl" id="courses"></div>
       <p class="note">Course length varies by programme, level and batch format. Batch dates, fees and online or classroom options are shared on enquiry.</p>
+    </div>
+    <div class="fees" id="fees">
+      <div>
+        <h3>Enrolment and fees</h3>
+        <ol>
+          <li><div><b>Tell us what you want to learn</b><span>Send an enquiry with your background and the domain you are interested in.</span></div></li>
+          <li><div><b>Confirm your batch and fee</b><span>We confirm the programme, schedule and fee for you in writing by email.</span></div></li>
+          <li><div><b>Pay securely online</b><span>Pay the confirmed amount below. You receive a payment receipt by email straight away.</span></div></li>
+        </ol>
+      </div>
+      <div class="paybox">
+        <h3>Pay a course fee</h3>
+        <p>Payments are processed securely by Razorpay. Card details are entered on Razorpay's checkout and are never stored by Cipherforge.</p>
+        <div class="methods"><span>UPI</span><span>Debit and credit cards</span><span>Net banking</span><span>Wallets</span></div>
+        <div class="payslot" id="payslot"></div>
+        <p class="paynote">Please pay only after we have confirmed your batch and fee by email. Read our <a href="refund-policy.html">refund and cancellation policy</a> before paying.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -305,11 +338,11 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
         <p>Cybersecurity consulting and professional training, under one roof.</p>
       </div>
       <nav aria-label="Services"><b>Services</b><a href="#services">Penetration testing</a><a href="#services">Cloud security</a><a href="#services">Incident response</a><a href="#services">Compliance</a></nav>
-      <nav aria-label="Academy"><b>Academy</b><a href="#academy">Students</a><a href="#academy">Professionals</a><a href="#academy">Corporate teams</a><a href="#academy">Domains</a></nav>
+      <nav aria-label="Academy"><b>Academy</b><a href="#academy">Students</a><a href="#academy">Professionals</a><a href="#academy">Corporate teams</a><a href="#academy">Domains</a><a href="#fees">Pay a course fee</a></nav>
       <nav aria-label="Company"><b>Company</b><a href="#approach">Approach</a><a href="#perspectives">Perspectives</a><a href="#commitments">About</a><a href="#contact">Contact</a></nav>
       <nav aria-label="Contact"><b>Get in touch</b><a href="mailto:support@cipherforge.cloud">support@cipherforge.cloud</a><a href="#contact">Enquiry form</a></nav>
     </div>
-    <div class="legal"><span>© <span id="yr">2026</span> Cipherforge. All rights reserved.</span><span>Security testing is carried out only with the system owner's written authorisation.</span></div>
+    <div class="legal"><span>© <span id="yr">2026</span> Cipherforge. All rights reserved. <a href="terms.html" style="margin-left:16px">Terms</a><a href="privacy.html" style="margin-left:16px">Privacy</a><a href="refund-policy.html" style="margin-left:16px">Refunds</a></span><span>Security testing is carried out only with the system owner's written authorisation.</span></div>
   </div>
 </footer>
 
@@ -397,6 +430,13 @@ const drawTerrain=()=>{
   tEl.innerHTML=`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${out}</svg>`;
 };
 const tRO=new ResizeObserver(drawTerrain);tRO.observe(tEl);drawTerrain();
+
+
+/* Razorpay Payment Button: paste the button id from the Razorpay dashboard (starts with pl_) */
+const RZP_BUTTON_ID='';
+const slot=$('payslot');
+if(RZP_BUTTON_ID){const fm=document.createElement('form');const sc=document.createElement('script');sc.src='https://checkout.razorpay.com/v1/payment-button.js';sc.async=true;sc.dataset.payment_button_id=RZP_BUTTON_ID;fm.appendChild(sc);slot.appendChild(fm)}
+else{slot.innerHTML='<a class="btn" href="#contact" data-interest="Training for professionals">Request a payment link <svg viewBox="0 0 20 11" aria-hidden="true"><path d="M0 5.5h18M13 1l5 4.5-5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a>';slot.querySelector('a').addEventListener('click',()=>{$('f-int').value='Training for professionals'})}
 
 /* preselect enquiry type */
 const sel=$('f-int');

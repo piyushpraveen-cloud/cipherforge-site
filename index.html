@@ -271,7 +271,8 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
         <div><b>Email</b><a href="mailto:support@cipherforge.cloud">support@cipherforge.cloud</a></div>
       </div>
     </div>
-    <form id="enq" novalidate data-endpoint="https://formsubmit.co/ajax/support@cipherforge.cloud">
+    <form id="enq" novalidate action="https://formsubmit.co/support@cipherforge.cloud" method="POST" data-endpoint="https://formsubmit.co/ajax/support@cipherforge.cloud">
+      <input type="hidden" name="_next" value="https://cipherforge.cloud/#sent">
       <input type="hidden" name="_subject" value="New enquiry from cipherforge.cloud">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
@@ -410,14 +411,20 @@ f.addEventListener('submit',async e=>{
   if(bad){st.textContent=bad.type==='email'&&bad.value?'Please enter a valid email address.':'Please complete the required fields.';st.classList.add('err');bad.focus();return}
   const btn=$('send'),name=f.elements.name.value.trim().split(' ')[0];
   btn.disabled=true;st.textContent='Sending…';
+  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
+  let j=null;
   try{
-    const r=await fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});
-    const j=await r.json().catch(()=>({}));
-    if(!r.ok||String(j.success)==='false')throw 0;
-    f.reset();st.textContent=`Thank you, ${name}. Your enquiry has been sent and our team will be in touch.`;st.classList.add('ok');
-  }catch(_){st.textContent='Sorry, your message could not be sent. Please email support@cipherforge.cloud.';st.classList.add('err')}
-  btn.disabled=false;
+    const r=await fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:ctl.signal});
+    j=await r.json().catch(()=>null);
+  }catch(_){j=null}
+  clearTimeout(timer);btn.disabled=false;
+  if(j&&String(j.success)==='true'){f.reset();st.textContent=`Thank you, ${name}. Your enquiry has been sent and our team will be in touch.`;st.classList.add('ok');return}
+  if(j&&j.message){st.textContent=String(j.message);st.classList.add(/activat/i.test(j.message)?'ok':'err');return}
+  /* fall back to a normal form post if the quick send fails or times out */
+  st.textContent='Sending through our secure form service…';
+  HTMLFormElement.prototype.submit.call(f);
 });
+if(location.hash==='#sent'){$('contact').scrollIntoView();st.textContent='Thank you. Your enquiry has been sent and our team will be in touch.';st.classList.add('ok')}
 }
 </script>
 </body>

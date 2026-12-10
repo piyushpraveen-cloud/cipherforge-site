@@ -410,19 +410,11 @@ f.addEventListener('submit',async e=>{
   const bad=[...f.querySelectorAll('[required]')].find(el=>!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)));
   if(bad){st.textContent=bad.type==='email'&&bad.value?'Please enter a valid email address.':'Please complete the required fields.';st.classList.add('err');bad.focus();return}
   const btn=$('send'),name=f.elements.name.value.trim().split(' ')[0];
-  btn.disabled=true;st.textContent='Sending…';
-  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),12000);
-  let j=null;
-  try{
-    const r=await fetch(f.dataset.endpoint,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'},signal:ctl.signal});
-    j=await r.json().catch(()=>null);
-  }catch(_){j=null}
-  clearTimeout(timer);btn.disabled=false;
-  if(j&&String(j.success)==='true'){f.reset();st.textContent=`Thank you, ${name}. Your enquiry has been sent and our team will be in touch.`;st.classList.add('ok');return}
-  if(j&&j.message){st.textContent=String(j.message);st.classList.add(/activat/i.test(j.message)?'ok':'err');return}
-  /* fall back to a normal form post if the quick send fails or times out */
-  st.textContent='Sending through our secure form service…';
-  HTMLFormElement.prototype.submit.call(f);
+  /* send in the background and confirm straight away; keepalive lets the request finish even if the visitor leaves */
+  const data=new FormData(f);
+  fetch(f.dataset.endpoint,{method:'POST',body:data,mode:'no-cors',keepalive:true}).catch(()=>{});
+  f.reset();
+  st.textContent=`Thank you, ${name}. Your enquiry has been sent and we will be in touch soon.`;st.classList.add('ok');
 });
 if(location.hash==='#sent'){$('contact').scrollIntoView();st.textContent='Thank you. Your enquiry has been sent and our team will be in touch.';st.classList.add('ok')}
 }

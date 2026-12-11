@@ -141,6 +141,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .announce b{font-weight:600}
 .announce a.go{font-weight:600;color:var(--accent);display:inline-flex;align-items:center;gap:8px;min-height:32px}
 .announce a.go svg{width:18px;height:10px}
+.announce a.sub{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-color:#9fb4ef}
 .announce button{position:absolute;right:max(3vw,10px);top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;color:var(--slate);font-size:22px;line-height:1;cursor:pointer}
 .announce button:hover{color:var(--ink)}
 .announce.hide{display:none}
@@ -226,7 +227,7 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
 </head>
 <body>
 <div class="announce" id="announce" role="region" aria-label="Announcement">
-  <div class="in"><span class="pill">Now open</span><span><b>Student Ambassador Programme 2026.</b> Places are limited and filling fast.</span><a class="go" href="#ambassador">Register now <svg viewBox="0 0 20 11" aria-hidden="true"><path d="M0 5.5h18M13 1l5 4.5-5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
+  <div class="in"><span class="pill">Now open</span><span><b>Student Ambassador Programme 2026.</b> Places are limited and filling fast.</span><a class="go sub" href="#ambassador-benefits">See the benefits</a><a class="go" href="#ambf">Register now <svg viewBox="0 0 20 11" aria-hidden="true"><path d="M0 5.5h18M13 1l5 4.5-5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></a></div>
   <button type="button" id="annclose" aria-label="Dismiss announcement">×</button>
 </div>
 <header class="top">
@@ -315,14 +316,15 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
       <span class="badge">Registrations open. Limited places, filling fast.</span>
       <h2>Lead cybersecurity on your campus</h2>
       <p class="lede" style="margin-top:24px">Cipherforge ambassadors bring practical security skills to their college. You represent Cipherforge on campus, help peers discover the field, and grow your own skills alongside our team.</p>
-      <ul class="perks">
+      <h3 id="ambassador-benefits" style="margin-top:40px;scroll-margin-top:100px">Ambassador benefits</h3>
+      <ul class="perks" style="margin-top:16px">
         <li><b>Represent Cipherforge</b><span>Be the go-to contact for cybersecurity learning at your college.</span></li>
         <li><b>Host workshops and events</b><span>Organise awareness sessions, capture-the-flag events and talks with our support.</span></li>
         <li><b>Learn from practitioners</b><span>Get guidance from our team and early access to Academy programmes.</span></li>
         <li><b>Earn recognition</b><span>Receive a certificate of recognition for your contribution as an ambassador.</span></li>
       </ul>
     </div>
-    <form id="ambf" novalidate action="https://formsubmit.co/support@cipherforge.cloud" method="POST" data-endpoint="https://formsubmit.co/ajax/support@cipherforge.cloud">
+    <form id="ambf" style="scroll-margin-top:100px" novalidate action="https://formsubmit.co/support@cipherforge.cloud" method="POST" data-endpoint="https://formsubmit.co/ajax/support@cipherforge.cloud">
       <h3>Register your interest</h3>
       <input type="hidden" name="_subject" value="Student Ambassador registration">
       <input type="hidden" name="_template" value="table">
@@ -422,7 +424,7 @@ footer{border-top:1px solid var(--rule);padding-top:72px;padding-bottom:40px}
         <p>Cybersecurity consulting and professional training, under one roof.</p>
       </div>
       <nav aria-label="Services"><b>Services</b><a href="#services">Penetration testing</a><a href="#services">Cloud security</a><a href="#services">Incident response</a><a href="#services">Compliance</a></nav>
-      <nav aria-label="Academy"><b>Academy</b><a href="#academy">Students</a><a href="#academy">Professionals</a><a href="#academy">Corporate teams</a><a href="#academy">Domains</a><a href="#ambassador">Student ambassadors</a><a href="#fees">Pay a course fee</a></nav>
+      <nav aria-label="Academy"><b>Academy</b><a href="#academy">Students</a><a href="#academy">Professionals</a><a href="#academy">Corporate teams</a><a href="#academy">Domains</a><a href="#ambassador">Student ambassadors</a><a href="#ambassador-benefits">Ambassador benefits</a><a href="#fees">Pay a course fee</a></nav>
       <nav aria-label="Company"><b>Company</b><a href="#approach">Approach</a><a href="#perspectives">Perspectives</a><a href="#commitments">About</a><a href="#contact">Contact</a></nav>
       <nav aria-label="Contact"><b>Get in touch</b><a href="mailto:support@cipherforge.cloud">support@cipherforge.cloud</a><a href="#contact">Enquiry form</a></nav>
     </div>

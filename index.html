@@ -528,16 +528,19 @@ try{if(localStorage.getItem('cf-ann-amb-2026')==='x')ann.classList.add('hide')}c
 $('annclose').addEventListener('click',()=>{ann.classList.add('hide');try{localStorage.setItem('cf-ann-amb-2026','x')}catch(_){}});
 
 /* shared background sender for FormSubmit forms */
-const wire=(form,statusEl,thanks)=>form.addEventListener('submit',e=>{
+/* Google Sheet logger for ambassador registrations (Apps Script web app URL) */
+const SHEET_URL='';
+const wire=(form,statusEl,thanks,extra)=>form.addEventListener('submit',e=>{
   e.preventDefault();statusEl.className='status';
   if(form.elements._honey.value)return;
   const bad=[...form.querySelectorAll('[required]')].find(el=>!el.value.trim()||(el.type==='email'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value)));
   if(bad){statusEl.textContent=bad.type==='email'&&bad.value?'Please enter a valid email address.':'Please complete the required fields.';statusEl.classList.add('err');bad.focus();return}
   const name=form.elements.name.value.trim().split(' ')[0];
   fetch(form.dataset.endpoint,{method:'POST',body:new FormData(form),mode:'no-cors',keepalive:true}).catch(()=>{});
+  if(extra)extra(form);
   form.reset();statusEl.textContent=thanks(name);statusEl.classList.add('ok');
 });
-wire($('ambf'),$('astatus'),n=>`Thank you, ${n}. Your ambassador registration has been received. We will contact you about next steps.`);
+wire($('ambf'),$('astatus'),n=>`Thank you, ${n}. Your ambassador registration has been received. We will contact you about next steps.`,form=>{if(SHEET_URL)fetch(SHEET_URL,{method:'POST',body:new URLSearchParams(new FormData(form)),mode:'no-cors',keepalive:true}).catch(()=>{})});
 
 /* Razorpay Payment Button: paste the button id from the Razorpay dashboard (starts with pl_) */
 const RZP_BUTTON_ID='';
